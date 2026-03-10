@@ -1,0 +1,9 @@
+services:
+  notas:
+    build: .
+    container_name: notas-pandoc
+    ports:
+      - "8000:8000"
+    volumes:
+      - ${NOTES_DIR:-.}:/work
+    working_dir: /app

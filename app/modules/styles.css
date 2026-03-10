@@ -1,0 +1,280 @@
+/* --- Configuración General y Tipografía --- */
+:root {
+    --primary-color: #1f2d3d;
+    --accent-color: #2f7fd3;
+    --text-color: #1e2933;
+    --muted-text: #55606d;
+    --bg-code: #f6f8fb;
+    --border-soft: #d9e0ea;
+    --quote-bg: #edf4ff;
+}
+
+body {
+    font-family: "Inter", "Segoe UI", Arial, sans-serif;
+    line-height: 1.5;
+    color: var(--text-color);
+    margin: 0;
+    padding: 0;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+}
+
+main {
+    max-width: 900px;
+    margin: 0 auto;
+}
+
+/* --- Configuración de Página (Crucial para PDF) --- */
+@page {
+    size: A4;
+    margin: 1.2cm;
+}
+
+@media print {
+    body {
+        font-size: 10pt;
+        line-height: 1.45;
+    }
+
+    main {
+        max-width: none;
+    }
+
+    a {
+        text-decoration: none;
+        color: var(--text-color);
+    }
+
+    /* Evitar cortes feos */
+    h1, h2, h3, h4, h5, h6 { break-after: avoid-page; }
+    table, img, blockquote, pre, .mermaid { break-inside: avoid-page; }
+
+    .page-break {
+        break-before: page;
+    }
+
+    .page-break-after {
+        break-after: page;
+    }
+
+    #first-page-footer {
+        break-after: page;
+    }
+
+    .no-print {
+        display: none !important;
+    }
+}
+
+/* --- Títulos --- */
+h1, h2, h3, h4 {
+    margin: 0;
+    margin-top: 1.2em;
+    margin-bottom: 0.5em;
+    color: var(--primary-color);
+    padding-bottom: 0.12em;
+    border-bottom: 1px solid var(--accent-color);
+    line-height: 1.25;
+}
+
+h1 {
+    font-size: 1.95em;
+    text-align: center;
+    margin-top: 0;
+    border-bottom: 2px double var(--accent-color);
+}
+
+h2 {
+    font-size: 1.45em;
+}
+
+h3 {
+    font-size: 1.2em;
+    border-bottom: 1px solid var(--border-soft);
+}
+
+h4 {
+    font-size: 1.05em;
+    border-bottom: 1px dashed var(--border-soft);
+}
+
+/* --- Texto y Listas --- */
+p {
+    margin: 0;
+    margin-bottom: 0.8em;
+    text-align: justify;
+    widows: 3;
+    orphans: 3;
+}
+
+strong {
+    color: #111827;
+}
+
+ul, ol {
+    margin: 0;
+    margin-bottom: 0.9em;
+    padding-left: 1.5em;
+}
+
+li {
+    margin-bottom: 0.25em;
+}
+
+li > ul,
+li > ol {
+    margin-top: 0.35em;
+    margin-bottom: 0.35em;
+}
+
+hr {
+    border: 0;
+    border-top: 1px solid var(--border-soft);
+    margin: 1.3em 0;
+}
+
+/* --- Imágenes --- */
+img {
+    max-width: 92%;
+    display: block;
+    margin: 1.1em auto;
+    border-radius: 4px;
+    box-shadow: 0 1px 3px rgba(16, 24, 40, 0.15);
+    border: 1px solid var(--border-soft);
+}
+
+figure {
+    margin: 1.1em 0;
+}
+
+figcaption {
+    text-align: center;
+    color: var(--muted-text);
+    font-size: 0.92em;
+    margin-top: 0.4em;
+}
+
+/* --- Tablas Estilo Apuntes --- */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 1.2em 0;
+    font-size: 0.95em;
+}
+
+th, td {
+    border: 1px solid var(--border-soft);
+    padding: 8px 10px;
+    text-align: left;
+    vertical-align: top;
+}
+
+th {
+    background-color: var(--bg-code);
+    color: var(--primary-color);
+    font-weight: bold;
+}
+
+tr:nth-child(even) {
+    background-color: #fbfdff;
+}
+
+/* --- Código --- */
+code {
+    font-family: "JetBrains Mono", "Fira Code", Consolas, monospace;
+    font-size: 0.92em;
+    background: var(--bg-code);
+    border: 1px solid var(--border-soft);
+    border-radius: 4px;
+    padding: 0.08em 0.35em;
+}
+
+pre {
+    background: var(--bg-code);
+    border: 1px solid var(--border-soft);
+    border-left: 4px solid var(--accent-color);
+    border-radius: 6px;
+    padding: 0.85em 1em;
+    margin: 1em 0;
+    overflow-x: auto;
+}
+
+pre code {
+    border: 0;
+    padding: 0;
+    background: transparent;
+    font-size: 0.9em;
+    line-height: 1.45;
+}
+
+/* --- Fórmulas Matemáticas (MathJax/Latex) --- */
+.math,
+.MathJax_Display,
+mjx-container {
+    overflow-x: auto;
+    padding: 0.45em 0;
+    text-align: center;
+}
+
+/* --- Notas/Citas --- */
+blockquote {
+    border-left: 4px solid var(--accent-color);
+    background: var(--quote-bg);
+    margin: 1em 0;
+    padding: 0.75em 0.95em;
+    color: #223042;
+}
+
+blockquote p:last-child {
+    margin-bottom: 0;
+}
+
+/* --- TOC --- */
+#TOC,
+nav[role="doc-toc"] {
+    border: 1px solid var(--border-soft);
+    border-radius: 8px;
+    padding: 0.8em 1em;
+    margin: 1.2em 0;
+    background: #fcfdff;
+}
+
+#TOC ul,
+nav[role="doc-toc"] ul {
+    margin-bottom: 0;
+}
+
+/* --- Bloques Mermaid --- */
+.mermaid {
+    margin: 1em auto;
+    border: 1px solid var(--border-soft);
+    border-radius: 8px;
+    padding: 0.8em;
+    background: #ffffff;
+    max-width: 100%;
+    overflow-x: auto;
+}
+
+/* --- Portada Pandoc --- */
+#title-block-header {
+    text-align: center;
+    margin-bottom: 0.6em;
+}
+
+#title-block-header .subtitle {
+    margin-top: 0.6em;
+    margin-bottom: 0;
+    text-align: center;
+    color: var(--muted-text);
+}
+
+#first-page-footer {
+    text-align: center;
+    color: var(--muted-text);
+    margin-bottom: 1.2em;
+}
+
+#first-page-footer p {
+    text-align: center;
+    margin-bottom: 0.2em;
+}

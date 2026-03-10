@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Conversor de Apuntes</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 24px auto; max-width: 980px; padding: 0 16px; }
+    h1 { margin-bottom: 6px; }
+    p.subtitle { color: #555; margin-top: 0; }
+    form { border: 1px solid #ddd; border-radius: 8px; padding: 16px; margin-bottom: 16px; }
+    label { display: block; font-weight: bold; margin-top: 12px; }
+    input[type=text], input[type=file], select { width: 100%; padding: 8px; margin-top: 6px; box-sizing: border-box; }
+    .checks { margin-top: 12px; display: flex; gap: 16px; flex-wrap: wrap; }
+    button { margin-top: 16px; padding: 10px 14px; border: 0; background: #1f6feb; color: #fff; border-radius: 6px; cursor: pointer; }
+    .info { margin-top: 18px; white-space: pre-wrap; background: #f6f8fa; border: 1px solid #ddd; padding: 12px; border-radius: 8px; }
+    .ok { color: #0a7f36; }
+    .err { color: #a12424; }
+    code { background: #f1f1f1; padding: 1px 4px; border-radius: 4px; }
+    .badge { display: inline-block; margin-top: 8px; padding: 6px 10px; border-radius: 999px; background: #eef4ff; color: #1f4ea3; font-size: 13px; }
+    .hint { color: #57606a; font-size: 13px; margin-top: 8px; }
+  </style>
+</head>
+<body>
+  <h1>Conversor Markdown → HTML para apuntes</h1>
+  <p class="subtitle">Flujo recomendado: sube tu carpeta de assets, después el markdown y opcionalmente CSS/template/filtros Lua.</p>
+
+  <form method="post" action="/upload-assets" enctype="multipart/form-data">
+    <h2>1) Subir carpeta de assets</h2>
+    <label for="assets_files">Carpeta con imágenes, fuentes y utilidades usadas por el markdown</label>
+    <input id="assets_files" name="assets_files" type="file" webkitdirectory directory multiple required>
+    <div class="hint">Se conserva estructura de subcarpetas. Esta subida es temporal en el servidor.</div>
+    <button type="submit">Subir assets</button>
+  </form>
+
+  <form method="post" action="/convert" enctype="multipart/form-data">
+    <h2>2) Convertir apuntes</h2>
+    <div class="badge">Origen activo: {source_label}</div>
+    <input type="hidden" id="source_id" name="source_id" value="{source_id}">
+
+    <label for="markdown_file">Markdown de apuntes (obligatorio)</label>
+    <input id="markdown_file" name="markdown_file" type="file" accept=".md,.markdown,text/markdown" required>
+
+    <label for="output_name">Nombre de salida (sin ruta ni extensión)</label>
+    <input id="output_name" name="output_name" type="text" placeholder="apuntes" value="{output_name}">
+
+    <label for="output_format">Formato de salida</label>
+    <select id="output_format" name="output_format">
+      <option value="html" {output_format_html_selected}>HTML</option>
+      <option value="pdf" {output_format_pdf_selected}>PDF (Pandoc)</option>
+    </select>
+
+    <label for="css_file">CSS propio (opcional)</label>
+    <input id="css_file" name="css_file" type="file" accept=".css,text/css">
+
+    <label for="template_file">Template propio (opcional)</label>
+    <input id="template_file" name="template_file" type="file" accept=".html,.htm,text/html">
+
+    <label for="lua_filters">Filtros Lua propios (opcional, múltiples)</label>
+    <input id="lua_filters" name="lua_filters" type="file" accept=".lua,text/plain" multiple>
+
+    <div class="checks">
+      <label><input type="checkbox" name="toc" checked> Incluir tabla de contenido</label>
+      <label><input type="checkbox" name="mermaid" checked> Habilitar Mermaid</label>
+      <label><input type="checkbox" name="self_contained" checked> HTML autocontenido</label>
+    </div>
+
+    <button type="submit">Generar</button>
+    <div class="hint">Se guardará en la ruta temporal interna <code>_outputs/</code> con extensión automática según el formato.</div>
+  </form>
+
+  {message}
+  {command}
+  {output_file}
+  {download_block}
+</body>
+</html>
